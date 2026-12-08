@@ -152,7 +152,7 @@ const yigin=[];let cur=null;
 let bitti=[false,false,false,false];
 try{const k=JSON.parse(localStorage.getItem("min_bitti")||"null");if(Array.isArray(k)&&k.length===4)bitti=k}catch(e){}
 let xp=750+bitti.filter(Boolean).length*20;
-const AYAR0={ad:"Riley",bildirim:{gorev:true,uyku:true,rapor:false},gizlilik:{ozet:false,gizli:true},tema:"Lavender",hedef:{sleep:8,screen:3,activity:30,social:30},buddy:{stil:"2d",ad:"Mene-Mini"}};
+const AYAR0={ad:"Riley",bildirim:{gorev:true,uyku:true,rapor:false},gizlilik:{ozet:false,gizli:true},tema:"Lavender",hedef:{sleep:8,screen:3,activity:30,social:30},buddy:{ad:"Mene-Mini"}};
 let ayar=JSON.parse(JSON.stringify(AYAR0));
 try{const k=JSON.parse(localStorage.getItem("min_ayar")||"null");if(k&&typeof k==="object")ayar=Object.assign(ayar,k)}catch(e){}
 function ayarKaydet(){try{localStorage.setItem("min_ayar",JSON.stringify(ayar))}catch(e){}}
@@ -174,7 +174,7 @@ function kur(ad){
  }else if(ad==="growth"){
   d.innerHTML=`<div class="growth"><button class="geri" data-a="back" aria-label="back">‹</button><h2>Grow with every mission</h2><p>Complete missions. Grow your avatar. Unlock new challenges.</p><img src="evrim.jpg" alt="Mene-Mini evolution"><div class="seviye" id="seviye"></div><button class="btn" data-a="go:home">Back to home</button><button class="kucuk" data-a="reset">Reset prototype</button></div>`;
  }else if(ad==="customize"){
-  d.innerHTML=`<div class="growth"><button class="geri" data-a="back" aria-label="back">‹</button><h2>Customize Mene-Mini</h2><p>Make your buddy feel like yours.</p><img id="bprev" src="${ayar.buddy.stil==="3d"?"mene3d.png":"mene.png"}" alt="Mene-Mini" style="width:62%;box-shadow:none;border-radius:0"><div style="margin:10px 0"><button class="cip${ayar.buddy.stil==="2d"?" on":""}" data-a="stil:2d">2D look</button><button class="cip${ayar.buddy.stil==="3d"?" on":""}" data-a="stil:3d">3D look</button></div><div class="satir"><span>Buddy name</span><input type="text" id="bad" maxlength="18" value="${esc(ayar.buddy.ad)}"></div><button class="btn" data-a="buddykaydet" style="width:100%">Save</button></div>`;
+  d.innerHTML=`<div class="growth"><button class="geri" data-a="back" aria-label="back">‹</button><h2>Customize Mene-Mini</h2><p>Make your buddy feel like yours.</p><img id="bprev" src="mene.png" alt="Mene-Mini" style="width:62%;box-shadow:none;border-radius:0;margin-bottom:10px"><div class="satir"><span>Buddy name</span><input type="text" id="bad" maxlength="18" value="${esc(ayar.buddy.ad)}"></div><button class="btn" data-a="buddykaydet" style="width:100%">Save</button></div>`;
  }else{
   const s=S[ad];
   let ek="";
@@ -274,7 +274,6 @@ view.addEventListener("click",e=>{
  else if(a==="tema"){ayar.tema=b.dataset.k;ayarKaydet();view.querySelectorAll(".renk").forEach(r=>r.classList.toggle("on",r===b));profilCiz(view.querySelector('.scr[data-ad="profile"]')||document)}
  else if(a==="adim"){const k=b.dataset.k,L=LOG[k];let v=Math.round((ayar.hedef[k]+(+b.dataset.d))*10)/10;v=Math.max(+b.dataset.mn,Math.min(+b.dataset.mx,v));ayar.hedef[k]=v;ayarKaydet();view.querySelector("#g-"+k).textContent=fmt(v,L.b)}
  else if(a==="adkaydet"){const v=view.querySelector("#pad").value.trim();if(v){ayar.ad=v;ayarKaydet()}kapat();toast("Saved ✓",true)}
- else if(a.startsWith("stil:")){ayar.buddy.stil=a.slice(5);ayarKaydet();cur.querySelector("#bprev").src=ayar.buddy.stil==="3d"?"mene3d.png":"mene.png";cur.querySelectorAll(".cip").forEach(c=>c.classList.toggle("on",c===b))}
  else if(a==="buddykaydet"){const v=cur.querySelector("#bad").value.trim();if(v)ayar.buddy.ad=v;ayarKaydet();toast(`${ayar.buddy.ad} loves the new look! ✨`,true)}
  else if(a==="soru")sor(b.dataset.t);
  else if(a==="mik")toast("Voice chat will work in the app — type for now 🎙",true);
