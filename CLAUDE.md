@@ -78,9 +78,18 @@ Farklı bir seçim yapıldıysa "Bu uygulama" bölümüne gerekçesiyle yazılı
 
 ## 2. Bu uygulama
 
-<!-- Şablondan açılan depoda bu bölümü doldurun. -->
-- **Ne yapar:** …
+- **Ne yapar:** 13–19 yaş gençler için kişisel iyi oluş uygulaması: günlük alışkanlık
+  verisinden içgörü (Insights), görevler (Missions), XP, görevlerle büyüyen sanal arkadaş
+  Mene-Mini, Mene-Mini ile sohbet, kişiselleştirme ve ana ekran widget'ı.
+  Ayrıntı: [docs/brief.md](docs/brief.md).
 - **Platformlar:** iOS / Android
-- **Uygulama kimliği (bundle id / package):** …
+- **Uygulama kimliği (bundle id / package):** henüz seçilmedi
 - **Ortak kurallardan sapmalar ve gerekçesi:** yok
-- **Önemli kararlar ve tarihleri:** …
+- **Önemli kararlar ve tarihleri:**
+  - 8 Ara 2026: depo açıldı (Erman). Fikir ve görseller ekibindir (Menemen Team);
+    `assets/` ve `docs/brief.md` **olduğu gibi** saklanır. Logoyu, Mene-Mini'yi ve
+    prototip ekranlarını yeniden çizme, renk/oran değiştirme; yeni görsel gerekirse
+    ekipten iste.
+- **Kullanıcılar reşit değil (13–19):** sağlık ve davranış verisi toplanır. Hangi verinin
+  cihazda kalacağı, ebeveyn izni ve mağaza yaş kategorisi (Apple Kids/Teen, Google
+  Families) kod yazılmadan önce karar verilir ve buraya yazılır.
