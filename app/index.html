@@ -19,6 +19,7 @@ body{display:flex;align-items:center;justify-content:center;gap:48px;padding:24p
 .side h1{font-size:30px;line-height:1.1;margin:0 0 10px}
 .side p{color:var(--soft);margin:0 0 10px}
 .side img{width:180px}
+.side .qr{width:170px;border-radius:16px;box-shadow:0 8px 20px rgba(70,30,110,.15);margin-top:6px}
 .phone{position:relative;width:390px;height:844px;max-height:calc(100vh - 48px);aspect-ratio:390/844;border-radius:54px;background:#1c1029;padding:12px;box-shadow:0 30px 60px rgba(70,30,110,.3)}
 .view{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:#f4ecff}
 .scr{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;background:#f4ecff;transition:transform .32s cubic-bezier(.2,.8,.2,1),opacity .32s}
@@ -112,7 +113,8 @@ input[type=range]{width:100%;accent-color:#7a3fc0;height:28px}
  <h1>Mind in Numbers</h1>
  <p>Clickable prototype. Tap the buttons on the screen like a real app.</p>
  <p>Tap an empty spot to see what can be tapped.</p>
- <p>Best on a phone: open this link and add it to your home screen.</p>
+ <p>Best on a phone: scan the code, then add it to your home screen.</p>
+ <img src="qr.png" alt="QR code to open the prototype on a phone" class="qr">
 </aside>
 <div class="phone"><div class="view" id="view"></div></div>
 
@@ -133,7 +135,18 @@ const S={
  profile:{img:"profile",hs:[[86,7,12,6,"sheet:name"],[4,34,92,8,"sheet:name"],[4,43.5,92,8,"sheet:privacy"],[4,53.3,92,8,"sheet:notif"],[4,68.6,92,8,"go:customize"],[4,78.2,92,8,"sheet:theme"],[4,87.8,92,8,"sheet:goals"]]},
 };
 const GERI={welcome:"top:2%;left:4%",congrats:"top:2%;left:4%",profile:"top:2%;left:4%",chat:"top:6.8%;left:3%"};
-const PAGES=["weekly","sleep","screen","steps","music"];
+/* insights: tam boy ekranlar. kutu = goruntu pikseli [x1,y1,x2,y2] (724 px genislik), eylem */
+const SAYFA={
+ sleep:{h:1958,hs:[[28,8,97,72,"back"],[630,8,700,72,"go:profile"],[495,585,675,637,"info:last"],[25,1572,700,1695,"log:sleep"],
+   [32,1800,185,1945,"ipucu:Keep a consistent sleep time 🛏️"],[203,1800,355,1945,"ipucu:Avoid screens 30 min before bed 📵"],[372,1800,525,1945,"ipucu:Choose a calm activity 🌿"],[543,1800,695,1945,"ipucu:Keep your room cool and dark 💧"]]},
+ screen:{h:1938,hs:[[28,8,97,72,"back"],[630,8,700,72,"go:profile"],[512,496,680,546,"info:aralik"],[548,798,680,846,"info:aralik"],[22,1545,700,1682,"log:screen"],
+   [35,1772,186,1932,"ipucu:Turn off non-essential notifications 🔔"],[204,1772,355,1932,"ipucu:Use app limits ⏳"],[372,1772,524,1932,"ipucu:Try a screen-free activity 📖"],[542,1772,693,1932,"ipucu:Keep your phone out of bed 🌙"]]},
+ exercise:{h:1960,hs:[[28,8,97,72,"back"],[630,8,700,72,"go:profile"],[512,488,684,538,"info:aralik"],[22,1405,700,1548,"log:activity"],
+   [38,1605,245,1748,"ipucu:5 active days this week 👟"],[260,1605,466,1748,"ipucu:+20% more consistent ✨"],[482,1605,690,1748,"ipucu:2,940 calories burned 🔥"],
+   [36,1800,186,1952,"ipucu:Mix swim, pilates and strength 🏊"],[204,1800,355,1952,"ipucu:Plan short 20–30 min workouts 📅"],[372,1800,524,1952,"ipucu:Stay consistent, 3–5 days a week ⚡"],[542,1800,694,1952,"ipucu:Choose activities you enjoy 💜"]]},
+ music:{h:1947,hs:[[28,8,97,72,"back"],[630,8,700,72,"go:profile"],[514,520,679,570,"info:aralik"],[22,1525,700,1678,"info:sanatci"],
+   [56,1753,226,1938,"ipucu:▶ Playing Focus Flow"],[277,1753,447,1938,"ipucu:▶ Playing Chill Vibes"],[498,1753,669,1938,"ipucu:▶ Playing Sleep Sounds"]]}};
+const PAGES=Object.keys(SAYFA);
 const view=document.getElementById("view");
 const yigin=[];let cur=null;
 let bitti=[false,false,false,false];
@@ -155,7 +168,7 @@ const tikSvg='<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="
 function kur(ad){
  const d=document.createElement("div");d.className="scr out-r";d.dataset.ad=ad;
  if(ad==="insights"){
-  d.innerHTML=`<div class="pager">${PAGES.map(p=>`<div class="wrap">${img(p)}<button class="geri" data-a="back" aria-label="back" style="top:1.6%;left:4%">‹</button><button class="hs" data-a="${p==="sleep"?"go:profile":"share"}" aria-label="share" style="left:84%;top:0;width:15%;height:6%"></button></div>`).join("")}</div><div class="dots">${PAGES.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`;
+  d.innerHTML=`<div class="pager">${PAGES.map(p=>`<div class="wrap">${img(p)}${hsHtml(SAYFA[p].hs.map(k=>[k[0]/7.24,k[1]/SAYFA[p].h*100,(k[2]-k[0])/7.24,(k[3]-k[1])/SAYFA[p].h*100,k[4]]))}</div>`).join("")}</div><div class="dots">${PAGES.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`;
   const pg=d.querySelector(".pager");
   pg.addEventListener("scroll",()=>{const i=Math.round(pg.scrollLeft/pg.clientWidth);d.querySelectorAll(".dots i").forEach((e,j)=>e.classList.toggle("on",i===j))},{passive:true});
  }else if(ad==="growth"){
@@ -201,6 +214,7 @@ function tamamla(i){
 function esc(t){return String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function seviyeCiz(d){const lv=3+Math.floor((xp-750)/250),ic=Math.min(1000,xp);const b=d.querySelector("#seviye");if(b)b.innerHTML=`<b>Level ${lv}</b> · ${xp} / 1,000 XP<div class="bar"><i style="width:${Math.min(100,xp/10)}%"></i></div><div style="margin-top:8px;color:var(--soft)">${bitti.filter(Boolean).length} of 4 missions done this week</div>`}
 function profilCiz(d){const b=d.querySelector("#et-bil"),t=d.querySelector("#et-tema");if(b)b.textContent=Object.values(ayar.bildirim).some(Boolean)?"On":"Off";if(t)t.textContent=ayar.tema}
+const INFO={last:"Showing last night 🌙",aralik:"Showing the last 7 days 📅",sanatci:"2 of 3 new artists explored — one more to go! 🎧"};
 let sekmeAktif=0;
 function sekmeSec(i){sekmeAktif=i;const d=view.querySelector('.scr[data-ad="missions"]');if(!d)return;
  d.querySelectorAll("[data-sekme]").forEach(e=>{const k=+e.dataset.sekme;e.classList.toggle("on",i===0?false:(k===i||k===0))});
@@ -211,9 +225,9 @@ function sekmeSec(i){sekmeAktif=i;const d=view.querySelector('.scr[data-ad="miss
 function sheet(html,kur){kapat(true);const bg=document.createElement("div");bg.className="sheet-bg";bg.dataset.a="kapat";const sh=document.createElement("div");sh.className="sheet";sh.innerHTML=`<div class="tut"></div>`+html;view.append(bg,sh);void sh.offsetWidth;bg.classList.add("on");sh.classList.add("on");if(kur)kur(sh)}
 function kapat(hemen){view.querySelectorAll(".sheet,.sheet-bg").forEach(e=>{e.classList.remove("on");if(hemen)e.remove();else setTimeout(()=>e.remove(),320)})}
 const LOG={
- sleep:{t:"Log Sleep",a:"How long did you sleep last night?",min:3,max:12,adim:.5,v:()=>ayar.hedef.sleep,b:"hours",m:0,ok:v=>v>=ayar.hedef.sleep,pg:1,iyi:"Great rest! Sleep mission done 🌙",az:"Logged. Try a bit earlier bedtime tonight."},
- screen:{t:"Screen Time",a:"How much screen time today?",min:0,max:10,adim:.5,v:()=>ayar.hedef.screen,b:"hours",m:1,ok:v=>v<=ayar.hedef.screen,pg:2,iyi:"Nice balance! Screen mission done 📱",az:"Logged. A short offline break could help."},
- activity:{t:"Physical Activity",a:"How many minutes did you move today?",min:0,max:180,adim:5,v:()=>ayar.hedef.activity,b:"minutes",m:2,ok:v=>v>=ayar.hedef.activity,pg:3,iyi:"You moved! Exercise mission done 💪",az:"Logged. A quick walk gets you there."},
+ sleep:{t:"Log Sleep",a:"How long did you sleep last night?",min:3,max:12,adim:.5,v:()=>ayar.hedef.sleep,b:"hours",m:0,ok:v=>v>=ayar.hedef.sleep,pg:0,iyi:"Great rest! Sleep mission done 🌙",az:"Logged. Try a bit earlier bedtime tonight."},
+ screen:{t:"Screen Time",a:"How much screen time today?",min:0,max:10,adim:.5,v:()=>ayar.hedef.screen,b:"hours",m:1,ok:v=>v<=ayar.hedef.screen,pg:1,iyi:"Nice balance! Screen mission done 📱",az:"Logged. A short offline break could help."},
+ activity:{t:"Physical Activity",a:"How many minutes did you move today?",min:0,max:180,adim:5,v:()=>ayar.hedef.activity,b:"minutes",m:2,ok:v=>v>=ayar.hedef.activity,pg:2,iyi:"You moved! Exercise mission done 💪",az:"Logged. A quick walk gets you there."},
  social:{t:"Social Interaction",a:"How much quality time with friends or family?",min:0,max:240,adim:10,v:()=>ayar.hedef.social,b:"minutes",m:3,ok:v=>v>=ayar.hedef.social,iyi:"Connection counts! Friends mission done 💜",az:"Logged. Maybe message a friend today?",cip:["Friends","Family","Team / club","Online"]}};
 function fmt(v,b){return b==="hours"?(Math.floor(v)+"h"+(v%1?" 30m":"")):(v+" min")}
 function logAc(tur){const L=LOG[tur];let v=L.v();
@@ -248,6 +262,8 @@ view.addEventListener("click",e=>{
  else if(a.startsWith("done:"))tamamla(+a.slice(5));
  else if(a.startsWith("pager:")){git("insights");const pg=cur.querySelector(".pager");const i=+a.slice(6);requestAnimationFrame(()=>pg.scrollTo({left:i*pg.clientWidth}))}
  else if(a.startsWith("log:"))logAc(a.slice(4));
+ else if(a.startsWith("ipucu:"))toast(a.slice(6),true);
+ else if(a.startsWith("info:"))toast(INFO[a.slice(5)]||"",true);
  else if(a.startsWith("sheet:"))sheetAc(a.slice(6));
  else if(a.startsWith("tab:"))sekmeSec(+a.slice(4));
  else if(a==="kapat")kapat();
