@@ -16,6 +16,7 @@ değiştirilmez.
 | Dosya | Ne |
 |---|---|
 | [docs/brief.md](docs/brief.md) | Uygulama briefi (özellikler, görsel kimlik, hedef) |
+| [docs/oneriler.md](docs/oneriler.md) | İlk değerlendirme önerileri (karar değil) |
 | [assets/brand/logo.jpeg](assets/brand/logo.jpeg) | Mind in Numbers logosu |
 | [assets/brand/mene-mini-2d.jpeg](assets/brand/mene-mini-2d.jpeg) | Mene-Mini, uygulama içi çizim |
 | [assets/brand/mene-mini-3d.jpeg](assets/brand/mene-mini-3d.jpeg) | Mene-Mini, 3D çizim |
