@@ -6,6 +6,15 @@ sağlıklı rutinler kurmalarına yardım eden iyi oluş uygulaması.
 
 **From Data Points to Turning Points.**
 
+## Tıklanabilir prototip
+
+Telefonda dene: **https://adventure-apps.github.io/mind-in-numbers/app/**
+
+<img src="assets/prototip-qr.png" alt="Prototipi telefonda açan QR kod" width="220">
+
+Kodu telefon kamerasıyla okut, prototip açılır. Ana ekrana eklenirse uygulama gibi
+tam ekran çalışır.
+
 ## Durum
 Konsept · Platformlar: iOS, Android · Ekip: Menemen Team
 
