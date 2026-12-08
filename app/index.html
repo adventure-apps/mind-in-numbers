@@ -152,7 +152,7 @@ const yigin=[];let cur=null;
 let bitti=[false,false,false,false];
 try{const k=JSON.parse(localStorage.getItem("min_bitti")||"null");if(Array.isArray(k)&&k.length===4)bitti=k}catch(e){}
 let xp=750+bitti.filter(Boolean).length*20;
-const AYAR0={ad:"Riley",bildirim:{gorev:true,uyku:true,rapor:false},gizlilik:{ozet:false,gizli:true},tema:"Lavender",hedef:{sleep:8,screen:3,activity:30,social:30},buddy:{ad:"Mene-Mini"}};
+const AYAR0={ad:"Alex",bildirim:{gorev:true,uyku:true,rapor:false},gizlilik:{ozet:false,gizli:true},tema:"Lavender",hedef:{sleep:8,screen:3,activity:30,social:30},buddy:{ad:"Mene-Mini"}};
 let ayar=JSON.parse(JSON.stringify(AYAR0));
 try{const k=JSON.parse(localStorage.getItem("min_ayar")||"null");if(k&&typeof k==="object")ayar=Object.assign(ayar,k)}catch(e){}
 function ayarKaydet(){try{localStorage.setItem("min_ayar",JSON.stringify(ayar))}catch(e){}}
