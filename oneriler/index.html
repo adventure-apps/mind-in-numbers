@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mind in Numbers Önerileri</title>
+<meta name="claude:search" content="Mind in Numbers mobil uygulaması için sekiz öneri: yaş ve veri kuralı, saat bağlantısı, ekran süresi izni, müzik verisi, sunucu, tek karakter, sohbet sınırları ve brief boşlukları. Pastel lavanta zeminde, her önerinin yanında uygulamanın kendi ekranları ve Mene-Mini çizimleri var. Bir ürün değerlendirme notu gibi okunur.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap">
+<style>
+/* VOICE: sıcak ama net bir ürün notu; gençlere yönelik uygulamanın kendi dilinde, karar odaklı.
+   IDEA: uygulamanın içinden bir "görev listesi" — her öneri bir görev kartı, yanında ilgili ekran.
+   PICTURE: üstte Mene-Mini ve logo, arkada üç gerçek ekran; her kartta ekran ya da küçük çizim.
+   COLOUR and TYPE: lavanta zemin, koyu mor mürekkep, pembe destek, lime vurgu; Nunito 900/500 (logodaki yuvarlak harf).
+   LAYOUT: başta sonuç (önce karar), sonra 8 kart, metin sol görsel sağ; telefonda alt alta. */
+:root{color-scheme:light dark;
+--bg:light-dark(#f4ecff,#1c1029);--card:light-dark(#ffffff,#2a1a3d);--ink:light-dark(#3a1458,#f1e6ff);
+--soft:light-dark(#6b4d86,#c9b4e3);--pink:light-dark(#ffd1e8,#5a2348);--lime:light-dark(#b6e04a,#9cc23a);
+--limeink:light-dark(#3d5a07,#d8f59a);--line:light-dark(#e6d7f7,#3d2a55);--tag:light-dark(#efe3ff,#3a2550)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.08;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:21px}
+p{margin:.5em 0}ul{margin:.4em 0;padding-left:1.2em}li{margin:.25em 0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.hero{background:linear-gradient(160deg,light-dark(#fbe3f2,#2c1537),light-dark(#e7dcff,#1f1430));}
+.hgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:32px;align-items:center}
+.lead{font-size:19px;color:var(--soft);max-width:34em}
+.stage{position:relative;height:430px}
+.stage img{position:absolute;filter:drop-shadow(0 18px 30px rgba(70,30,110,.22))}
+.ph{width:170px;border-radius:26px;border:5px solid var(--card)}
+.s1{left:4%;top:40px;transform:rotate(-7deg)}.s2{left:33%;top:0;z-index:2;width:190px}.s3{right:2%;top:46px;transform:rotate(7deg)}
+.mene{width:230px;left:-2%;bottom:-6px;z-index:3;animation:yuz 3.2s ease-in-out infinite}
+.logo{width:190px;right:-1%;bottom:-14px;z-index:3}
+@keyframes yuz{50%{transform:translateY(-10px) rotate(2deg)}}
+@media(prefers-reduced-motion:reduce){.mene{animation:none}}
+.sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+.sum div{background:var(--card);border-radius:20px;padding:16px 18px;border:2px solid var(--line)}
+.sum b{display:block;font-size:15px;font-weight:900}.sum span{font-size:15px;color:var(--soft)}
+.nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.nav a{background:var(--tag);color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:8px 14px;border-radius:999px}
+.nav a:focus-visible,.nav a:hover{outline:2px solid var(--ink)}
+.card{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:28px;align-items:center;
+background:var(--card);border-radius:28px;padding:clamp(20px,3vw,34px);margin:0 auto 22px;max-width:1180px;border:2px solid var(--line)}
+.no{display:inline-grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--lime);color:#2c3d05;font-weight:900;margin-bottom:10px}
+.tag{display:inline-block;font-size:14px;font-weight:800;padding:3px 10px;border-radius:999px;background:var(--pink);margin-left:8px;vertical-align:middle}
+.vis{display:flex;gap:12px;justify-content:center;align-items:flex-end;flex-wrap:wrap}
+.vis img{max-width:100%;border-radius:18px;box-shadow:0 12px 26px rgba(70,30,110,.18)}
+.vis .sm{width:150px}.vis .xs{width:112px}
+.cap{font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
+figure{margin:0}
+.note{background:var(--tag);border-radius:16px;padding:12px 16px;margin-top:12px;font-size:16px}
+svg text{font-family:Nunito,system-ui,sans-serif}
+.foot{text-align:center;color:var(--soft);font-size:15px}
+@media(max-width:860px){.hgrid,.card{grid-template-columns:1fr}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stage{height:360px}.ph{width:140px}.s2{width:155px}.mene{width:180px}.logo{width:150px}}
+@media(max-width:420px){.stage{height:300px}.ph{width:112px}.s2{width:124px}.mene{width:145px}.logo{width:120px}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+ <div class="wrap hgrid">
+  <div>
+   <h1>Kod yazmadan önce üç karar, sonra beş iş</h1>
+   <p class="lead">Mind in Numbers için ilk değerlendirme. Bunlar öneri, karar değil; hiçbiri uygulanmadı. Karar verilen madde repodaki CLAUDE.md'ye tarihiyle yazılır.</p>
+   <div class="sum">
+    <div><b>Önce karar</b><span>Yaş ve veri, tek Mene-Mini, sohbet sınırları</span></div>
+    <div><b>Erken başvuru</b><span>Apple ekran süresi izni</span></div>
+    <div><b>Teknik</b><span>Saat, müzik, sunucu</span></div>
+    <div><b>Tasarım</b><span>Brief ile ekranlar arası boşluklar</span></div>
+   </div>
+   <nav class="nav" aria-label="Öneriler">
+    <a href="#yas">1 Yaş ve veri</a><a href="#saat">2 Saat</a><a href="#ekran">3 Ekran süresi</a><a href="#muzik">4 Müzik</a>
+    <a href="#sunucu">5 Sunucu</a><a href="#karakter">6 Tek Mene-Mini</a><a href="#sohbet">7 Sohbet</a><a href="#bosluk">8 Boşluklar</a>
+   </nav>
+  </div>
+  <div class="stage" aria-hidden="true">
+   <img class="ph s1" src="img/missions.jpg" alt="">
+   <img class="ph s2" src="img/welcome.jpg" alt="">
+   <img class="ph s3" src="img/congrats.jpg" alt="">
+   <img class="mene" src="img/mene-2d.png" alt="">
+   <img class="logo" src="img/logo.png" alt="">
+  </div>
+ </div>
+</header>
+
+<main class="band">
+
+<section class="card" id="yas">
+ <div>
+  <span class="no">1</span><span class="tag">Önce karar</span>
+  <h2>Yaş ve veri kuralı önce gelsin</h2>
+  <p>Kullanıcılar 13–19 yaşında; uygulama uyku, ruh hali ve ekran süresi gibi hassas veri topluyor. Kod yazmadan önce:</p>
+  <ul>
+   <li>Hangi veri cihazda kalacak, hangisi sunucuya gidecek.</li>
+   <li>18 yaş altı için ebeveyn izni gerekecek mi (KVKK, GDPR, ABD'de COPPA).</li>
+   <li>Mağaza yaş kategorisi ne olacak (Apple yaş derecelendirmesi, Google Families politikası).</li>
+  </ul>
+  <p class="note">Bu karar mağaza onayını da belirler.</p>
+ </div>
+ <figure>
+  <svg viewBox="0 0 360 250" width="100%" role="img" aria-label="Veri cihazda mı sunucuda mı">
+   <rect x="10" y="20" width="150" height="210" rx="26" fill="var(--tag)"/>
+   <rect x="200" y="20" width="150" height="210" rx="26" fill="var(--pink)"/>
+   <text x="85" y="56" text-anchor="middle" font-weight="900" font-size="19" fill="var(--ink)">Cihazda</text>
+   <text x="275" y="56" text-anchor="middle" font-weight="900" font-size="19" fill="var(--ink)">Sunucuda</text>
+   <g font-size="15" font-weight="700" fill="var(--soft)">
+    <text x="85" y="96" text-anchor="middle">Uyku</text><text x="85" y="124" text-anchor="middle">Ruh hali</text>
+    <text x="85" y="152" text-anchor="middle">Ekran süresi</text><text x="85" y="180" text-anchor="middle">Sohbet</text>
+    <text x="275" y="96" text-anchor="middle">Hesap</text><text x="275" y="124" text-anchor="middle">XP ve seviye</text>
+    <text x="275" y="152" text-anchor="middle">Görev listesi</text><text x="275" y="180" text-anchor="middle">?</text>
+   </g>
+   <text x="180" y="248" text-anchor="middle" font-size="13" fill="var(--soft)">Örnek bölüşüm, karar ekibin</text>
+  </svg>
+ </figure>
+</section>
+
+<section class="card" id="saat">
+ <div>
+  <span class="no">2</span><span class="tag">Teknik</span>
+  <h2>Saat bağlantısı: iki platformda da mümkün</h2>
+  <ul>
+   <li><b>iPhone:</b> Apple Health (HealthKit) üzerinden uyku, adım ve egzersiz verisi Apple Watch'tan okunur.</li>
+   <li><b>Android:</b> Health Connect üzerinden Wear OS, Fitbit ve Samsung saatlerinin verisi alınır.</li>
+   <li><b>Saat ekranı:</b> Mene-Mini ve günlük ilerleme saatte küçük bir gösterge olabilir; briefteki Widget fikrinin saatteki hâli.</li>
+  </ul>
+  <p class="note">Her izin için kullanıcıya gerekçe metni yazılır.</p>
+ </div>
+ <div class="vis">
+  <figure><img class="sm" src="img/sleep.jpg" alt="Sleep Tracker ekranı"><figcaption class="cap">Uyku verisi saatten gelir</figcaption></figure>
+  <figure>
+   <svg viewBox="0 0 150 210" width="140" role="img" aria-label="Saat ekranında Mene-Mini">
+    <rect x="45" y="0" width="60" height="40" rx="10" fill="var(--soft)" opacity=".5"/>
+    <rect x="45" y="170" width="60" height="40" rx="10" fill="var(--soft)" opacity=".5"/>
+    <rect x="15" y="30" width="120" height="150" rx="34" fill="#1c1029"/>
+    <rect x="24" y="39" width="102" height="132" rx="27" fill="#f4ecff"/>
+    <image href="img/mene-2d.png" x="34" y="52" width="82" height="66"/>
+    <rect x="38" y="132" width="74" height="10" rx="5" fill="#e6d7f7"/>
+    <rect x="38" y="132" width="54" height="10" rx="5" fill="#b6e04a"/>
+    <text x="75" y="160" text-anchor="middle" font-size="13" font-weight="900" fill="#3a1458">750 XP</text>
+   </svg>
+   <figcaption class="cap">Saatte Mene-Mini (taslak)</figcaption>
+  </figure>
+ </div>
+</section>
+
+<section class="card" id="ekran">
+ <div>
+  <span class="no">3</span><span class="tag">Erken başvuru</span>
+  <h2>Ekran süresini kim ölçecek?</h2>
+  <ul>
+   <li><b>iPhone:</b> Ekran süresi verisi her uygulamaya açık değil; Apple'ın özel izni (Screen Time API, Family Controls) gerekir ve onay zaman alır.</li>
+   <li><b>Android:</b> Kullanım istatistiği izniyle (Usage Access) okunur.</li>
+  </ul>
+  <p class="note">Başvuru erken yapılmalı. İzin gelmezse bu özellik ilk sürümde elle girişle başlar.</p>
+ </div>
+ <div class="vis">
+  <figure><img class="sm" src="img/screen.jpg" alt="Ekran süresi ekranı"><figcaption class="cap">Ekran süresi kategorileri</figcaption></figure>
+  <figure><img class="sm" src="img/missions.jpg" alt="All Missions ekranı"><figcaption class="cap">"Keep screen time under 3 hours" görevi</figcaption></figure>
+ </div>
+</section>
+
+<section class="card" id="muzik">
+ <div>
+  <span class="no">4</span><span class="tag">Teknik</span>
+  <h2>Müzik verisi için tek servisle başlanmalı</h2>
+  <p>"Music Insights" için Spotify ya da Apple Music bağlantısı gerekir. İlk sürümde tek bir servisle başlamak işi kolaylaştırır.</p>
+ </div>
+ <div class="vis">
+  <figure><img class="sm" src="img/music.jpg" alt="Music Insights ekranı"><figcaption class="cap">Music Insights</figcaption></figure>
+ </div>
+</section>
+
+<section class="card" id="sunucu">
+ <div>
+  <span class="no">5</span><span class="tag">Teknik</span>
+  <h2>Sunucu başlangıca yeter, büyümeye yetmez</h2>
+  <p>Şirketin <b>Ad-Venture-Games</b> sunucusu (1 GB bellek, 25 GB disk, Frankfurt) kayıt, giriş ve haftalık plan için kullanılabilir. Ama:</p>
+  <ul>
+   <li>1 GB bellek bir başlangıç için yeter, büyümeye yetmez.</li>
+   <li>Gençlerin verisi tutulacaksa yedek, şifreleme ve veri silme isteği karşılanmalı.</li>
+  </ul>
+  <p class="note">Alternatif: giriş ve veritabanı için Firebase ya da Supabase, sunucu yalnız yan işler için.</p>
+ </div>
+ <figure>
+  <svg viewBox="0 0 360 230" width="100%" role="img" aria-label="Uygulama, yönetilen servis ve sunucu">
+   <rect x="125" y="10" width="110" height="60" rx="18" fill="var(--lime)"/>
+   <text x="180" y="46" text-anchor="middle" font-weight="900" font-size="17" fill="#2c3d05">Uygulama</text>
+   <path d="M150 72 L80 140 M210 72 L280 140" stroke="var(--soft)" stroke-width="3" fill="none" stroke-dasharray="6 6"/>
+   <rect x="10" y="140" width="150" height="80" rx="20" fill="var(--tag)"/>
+   <text x="85" y="172" text-anchor="middle" font-weight="900" font-size="16" fill="var(--ink)">Firebase / Supabase</text>
+   <text x="85" y="198" text-anchor="middle" font-size="14" fill="var(--soft)">giriş, veritabanı</text>
+   <rect x="200" y="140" width="150" height="80" rx="20" fill="var(--pink)"/>
+   <text x="275" y="172" text-anchor="middle" font-weight="900" font-size="16" fill="var(--ink)">Ad-Venture-Games</text>
+   <text x="275" y="198" text-anchor="middle" font-size="14" fill="var(--soft)">yan işler</text>
+  </svg>
+ </figure>
+</section>
+
+<section class="card" id="karakter">
+ <div>
+  <span class="no">6</span><span class="tag">Önce karar</span>
+  <h2>Tek bir Mene-Mini seçilmeli</h2>
+  <p>Şu an üç farklı çizim var: uygulamada 2D bulut, sunumda 3D beyin, logoda çizgi beyin.</p>
+  <p class="note">Mağaza ikonu ve reklamlar aynı karakteri göstermeli.</p>
+ </div>
+ <div class="vis">
+  <figure><img class="xs" src="img/mene-2d.png" alt="Mene-Mini 2D bulut"><figcaption class="cap">Uygulama: 2D bulut</figcaption></figure>
+  <figure><img class="xs" src="img/mene-3d.png" alt="Mene-Mini 3D beyin"><figcaption class="cap">Sunum: 3D beyin</figcaption></figure>
+  <figure><img class="xs" src="img/logo.png" alt="Mind in Numbers logosu"><figcaption class="cap">Logo: çizgi beyin</figcaption></figure>
+ </div>
+</section>
+
+<section class="card" id="sohbet">
+ <div>
+  <span class="no">7</span><span class="tag">Önce karar</span>
+  <h2>Mene-Mini sohbeti sınırlansın</h2>
+  <p>Sohbet bir yapay zekâ ile yapılacaksa:</p>
+  <ul>
+   <li>Ruh sağlığı konularında uygulamanın ne söyleyip ne söylemeyeceği yazılı olmalı.</li>
+   <li>Kriz anında bir yardım hattına yönlendirme olmalı.</li>
+   <li>Konuşmalar veri olarak saklanmamalı.</li>
+  </ul>
+ </div>
+ <div class="vis">
+  <figure><img class="sm" src="img/chat.jpg" alt="Chat with Mene-Mini ekranı"><figcaption class="cap">Chat with Mene-Mini</figcaption></figure>
+ </div>
+</section>
+
+<section class="card" id="bosluk">
+ <div>
+  <span class="no">8</span><span class="tag">Tasarım</span>
+  <h2>Brief ile ekranlar arasındaki boşluklar</h2>
+  <ul>
+   <li>Customize ve Widget henüz hiçbir prototip ekranında yok.</li>
+   <li>Prototipteki kullanıcı adları tutarsız: Mercan, Alex, Luna, Riley.</li>
+  </ul>
+ </div>
+ <div class="vis">
+  <figure><img class="xs" src="img/welcome.jpg" alt="Welcome, Mercan ekranı"><figcaption class="cap">Mercan</figcaption></figure>
+  <figure><img class="xs" src="img/home.jpg" alt="Hi, Alex ekranı"><figcaption class="cap">Alex</figcaption></figure>
+  <figure><img class="xs" src="img/luna.jpg" alt="Hi, Luna ekranı"><figcaption class="cap">Luna</figcaption></figure>
+  <figure><img class="xs" src="img/profile.jpg" alt="Riley Chen profil ekranı"><figcaption class="cap">Riley</figcaption></figure>
+ </div>
+</section>
+
+<p class="foot">Görseller Menemen Team'in prototip ve sunumundan, olduğu gibi. Kaynak: adventure-apps/mind-in-numbers → docs/oneriler.md · 8 Aralık 2026</p>
+</main>
+</body>
+</html>
