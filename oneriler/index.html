@@ -53,6 +53,8 @@ background:var(--card);border-radius:28px;padding:clamp(20px,3vw,34px);margin:0 
 figure{margin:0}
 .note{background:var(--tag);border-radius:16px;padding:12px 16px;margin-top:12px;font-size:16px}
 svg text{font-family:Nunito,system-ui,sans-serif}
+.film{padding-bottom:0}.film h2{margin-bottom:6px}
+.film video{display:block;width:100%;max-width:1180px;aspect-ratio:16/9;margin-top:16px;border-radius:24px;background:#1c1029;box-shadow:0 20px 40px rgba(70,30,110,.25)}
 .foot{text-align:center;color:var(--soft);font-size:15px}
 @media(max-width:860px){.hgrid,.card{grid-template-columns:1fr}.sum{grid-template-columns:repeat(2,minmax(0,1fr))}
 .stage{height:360px}.ph{width:140px}.s2{width:155px}.mene{width:180px}.logo{width:150px}}
@@ -73,7 +75,7 @@ svg text{font-family:Nunito,system-ui,sans-serif}
     <div><b>Tasarım</b><span>Brief ile ekranlar arası boşluklar</span></div>
    </div>
    <nav class="nav" aria-label="Öneriler">
-    <a href="#yas">1 Yaş ve veri</a><a href="#saat">2 Saat</a><a href="#ekran">3 Ekran süresi</a><a href="#muzik">4 Müzik</a>
+    <a href="#film">Film</a><a href="#yas">1 Yaş ve veri</a><a href="#saat">2 Saat</a><a href="#ekran">3 Ekran süresi</a><a href="#muzik">4 Müzik</a>
     <a href="#sunucu">5 Sunucu</a><a href="#karakter">6 Tek Mene-Mini</a><a href="#sohbet">7 Sohbet</a><a href="#bosluk">8 Boşluklar</a>
    </nav>
   </div>
@@ -86,6 +88,17 @@ svg text{font-family:Nunito,system-ui,sans-serif}
   </div>
  </div>
 </header>
+
+<section class="band film" id="film">
+ <div class="wrap">
+  <h2>Tanıtım filmi</h2>
+  <p class="lead">56 saniye. Uygulamanın kendi ekranları, logo ve Mene-Mini ile hazırlandı.</p>
+  <video controls playsinline preload="metadata" poster="film/kapak.jpg">
+   <source src="film/mind-in-numbers.mp4" type="video/mp4">
+   Tarayıcınız videoyu oynatamıyor.
+  </video>
+ </div>
+</section>
 
 <main class="band">
 
