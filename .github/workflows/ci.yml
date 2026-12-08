@@ -1,0 +1,31 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  kontroller:
+    name: Kontroller
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Gizli dosya ve anahtar taramasi
+        run: |
+          set -euo pipefail
+          bulgu=0
+          # Yasak dosya turleri
+          if git ls-files | grep -E '\.(keystore|jks|p8|p12|mobileprovision)$|(^|/)\.env(\..*)?$|google-services\.json$|GoogleService-Info\.plist$'; then
+            echo "::error::Depoda gizli dosya var (yukarida)."; bulgu=1
+          fi
+          # Bilinen anahtar kaliplari
+          if git grep -nIE 'BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY|AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|xox[baprs]-[A-Za-z0-9-]{10,}|AIza[0-9A-Za-z_-]{35}' -- . ':!.github/workflows/ci.yml'; then
+            echo "::error::Depoda anahtar kalibi var (yukarida)."; bulgu=1
+          fi
+          exit $bulgu
+      - name: Node projesi varsa test
+        if: hashFiles('package.json') != ''
+        run: |
+          npm ci
+          npm test --if-present
